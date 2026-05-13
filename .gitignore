@@ -1,0 +1,18 @@
+# Ruby
+*.gem
+.bundle/
+vendor/bundle/
+
+# RSpec
+.rspec_status
+coverage/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+sector_five-master/
+
+PLAN.md
+EXECUTION.md
