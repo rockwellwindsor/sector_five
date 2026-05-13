@@ -6,7 +6,7 @@ A 2D arcade shooter in Ruby with an optional AI wingman. Originally built from t
 
 ## The Story
 
-I built this game in 2018 while working through a game programming book. It worked, I was proud of it, and I moved on. Coming back to it in 2026, I found the kind of code you'd expect from someone learning to program: everything in one class, no tests, a typo in a constant (`WIDOW_HEIGHT`), and a movement function that had never worked correctly.
+I built this game in 2018 while working through a game programming book. It worked, and I moved on. Coming back to it in 2026, I found the kind of code you'd expect from someone learning to program: everything in one class, no tests, a typo in a constant (`WIDOW_HEIGHT`), and a movement function that had never worked correctly.
 
 The goal of this revision wasn't to rewrite it — it was to do what a senior engineer actually does: understand the existing system, add tests to pin the behavior, refactor to a cleaner architecture, then extend it with something new. The new thing is an AI wingman.
 
