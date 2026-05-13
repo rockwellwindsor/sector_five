@@ -1,5 +1,6 @@
 require_relative '../entities/player'
 require_relative '../entities/enemy'
+require_relative '../entities/wingman'
 require_relative '../entities/bullet'
 require_relative '../entities/laser'
 require_relative '../entities/blaster'
@@ -11,10 +12,11 @@ class GameScene
   ENEMY_FREQUENCY = 0.03
   MAX_ENEMIES     = 1000
 
-  def initialize(window, on_transition)
+  def initialize(window, on_transition, wingman_enabled: false)
     @window        = window
     @on_transition = on_transition
     @player        = Player.new(window)
+    @wingman       = wingman_enabled ? Wingman.new(window, @player) : nil
     @enemies       = []
     @bullets       = []
     @lasers        = []
@@ -38,6 +40,7 @@ class GameScene
   def update
     return if @game_over
     handle_input
+    @wingman&.update(@enemies, @bullets)
     spawn_enemy
     move_all
     check_collisions
@@ -48,6 +51,7 @@ class GameScene
 
   def draw
     @player.draw
+    @wingman&.draw
     @enemies.each(&:draw)
     @bullets.each(&:draw)
     @lasers.each(&:draw)

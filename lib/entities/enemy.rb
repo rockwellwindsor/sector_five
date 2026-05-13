@@ -9,6 +9,9 @@ class Enemy < Ship
     @image = Gosu::Image.new('images/enemy.png')
   end
 
+  def velocity_x = 0
+  def velocity_y = @speed
+
   def move
     @y += @speed
   end
