@@ -9,13 +9,13 @@ class EndScene
     case fate
     when :count_reached
       @message   = "You made it! You destroyed #{enemies_destroyed} ships."
-      @message_2 = "and #{1000 - enemies_destroyed.to_i} reached your base."
+      @message_2 = "#{1000 - enemies_destroyed.to_i} enemy ships reached your base."
     when :hit_by_enemy
       @message   = "You collided with an enemy ship and died."
-      @message_2 = "But you took #{enemies_destroyed} of those damn dirty aliens out with you."
+      @message_2 = "You destroyed #{enemies_destroyed} enemy ships before going down."
     when :off_top
-      @message   = "You got too close to the enemy MotherShip and have been killed."
-      @message_2 = "But you took #{enemies_destroyed} of those damn dirty aliens out with you."
+      @message   = "You flew too close to the enemy MotherShip and were destroyed."
+      @message_2 = "You destroyed #{enemies_destroyed} enemy ships before retreating."
     end
 
     @bottom_message = "Press P to play again, or Q to quit"
